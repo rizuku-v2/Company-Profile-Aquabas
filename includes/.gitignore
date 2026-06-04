@@ -1,0 +1,49 @@
+# OS Metadata (Sistem Operasi)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# Kunci Environment & Konfigurasi Sensitif
+.env
+.env.local
+.env.*.local
+*.config.json
+/config/secrets/
+
+# Packages & Dependensi (Jika ke depan memakai Composer/npm)
+/vendor/
+/node_modules/
+/bower_components/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+composer.lock
+
+# IDE & Text Editor
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.buildpath
+.settings/
+
+# Log, Cache, & File Sementara
+*.log
+/logs/
+/cache/
+/tmp/
+/runtime/
+
+# File Kompresi & Upload User (Opsional agar gambar testing lokal tidak ikut ke-push)
+*.zip
+*.tar.gz
+*.rar

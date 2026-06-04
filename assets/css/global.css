@@ -1,0 +1,100 @@
+html {
+    scroll-behavior: smooth;
+}
+
+*, ::before, ::after {
+    transition-property: background-color, border-color, color, fill, stroke, transform, opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+.dark .shadow-lg, .dark .shadow-md {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+html.dark body {
+    background-color: #111827 !important;
+    color: #f3f4f6 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-blue-50,
+html.dark .bg-blue-100,
+html.dark .bg-orange-50,
+html.dark .bg-gray-50 {
+    background-color: #1f2937 !important;
+}
+
+html.dark .bg-blue-900 {
+    background-color: #111827 !important;
+}
+
+html.dark .text-blue-900,
+html.dark .text-gray-800,
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+    color: #f3f4f6 !important;
+}
+
+html.dark .text-blue-500,
+html.dark .text-blue-400 {
+    color: #60a5fa !important;
+}
+
+html.dark .border-blue-200,
+html.dark .border-gray-100,
+html.dark .border-blue-400,
+html.dark .border-orange-400 {
+    border-color: #374151 !important;
+}
+
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+@keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #3b82f6, #f97316, #3b82f6);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-x 3s ease infinite;
+}
