@@ -2,20 +2,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.filter-btn');
     const produkCards = document.querySelectorAll('.produk-card');
 
+    /**
+     * Mengatur visual state tombol filter.
+     * Tailwind tidak bisa menambah/hapus prefix "dark:" via JS secara dinamis
+     * karena class-nya diproses secara statis saat build.
+     * Solusi: gunakan atribut data-active dan atur style inline untuk state aktif/non-aktif,
+     * biarkan Tailwind hanya mengatur tampilan default (non-aktif) lewat HTML.
+     */
+    function setActiveButton(activeBtn) {
+        filterBtns.forEach(btn => {
+            const isActive = btn === activeBtn;
+
+            // Tandai state aktif lewat atribut data agar bisa dijadikan CSS selector jika perlu
+            btn.setAttribute('data-active', isActive ? 'true' : 'false');
+
+            if (isActive) {
+                // State AKTIF: oranye menyala + teks putih + shadow lebih tebal + efek scale
+                btn.style.backgroundColor = '#f97316'; // orange-500
+                btn.style.color = '#ffffff';
+                btn.style.borderColor = '#f97316';
+                btn.style.boxShadow = '0 4px 14px rgba(249, 115, 22, 0.45)';
+                btn.style.transform = 'scale(1.07)';
+                btn.style.fontWeight = '700';
+            } else {
+                // State NON-AKTIF: ikuti mode (light/dark) lewat deteksi class pada <html>
+                const isDark = document.documentElement.classList.contains('dark');
+                btn.style.backgroundColor = isDark ? '#1f2937' : '#ffffff'; // gray-800 / white
+                btn.style.color = isDark ? '#e0f2fe' : '#1e3a8a';           // blue-100 / blue-900
+                btn.style.borderColor = isDark ? '#374151' : '#e5e7eb';     // gray-700 / gray-200
+                btn.style.boxShadow = '0 1px 4px rgba(0,0,0,0.08)';
+                btn.style.transform = 'scale(1)';
+                btn.style.fontWeight = '600';
+            }
+        });
+    }
+
+    // Set tombol "Semua" aktif saat halaman pertama kali dimuat
+    const defaultBtn = document.querySelector('.filter-btn[data-filter="all"]');
+    if (defaultBtn) setActiveButton(defaultBtn);
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            filterBtns.forEach(b => {
-                b.classList.remove('bg-orange-400', 'text-white');
-                b.classList.add('bg-white', 'dark:bg-gray-700', 'text-blue-900', 'dark:text-blue-100');
-            });
-            btn.classList.remove('bg-white', 'dark:bg-gray-700', 'text-blue-900', 'dark:text-blue-100');
-            btn.classList.add('bg-orange-400', 'text-white');
+            setActiveButton(btn);
 
             const filterValue = btn.getAttribute('data-filter');
 
             produkCards.forEach(card => {
                 card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                
+
                 if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
                     card.style.display = 'block';
                     setTimeout(() => {
@@ -33,6 +67,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Perbarui warna tombol non-aktif setiap kali mode dark/light berganti
+    // (jika kamu menggunakan toggle dark mode manual, sambungkan event-nya ke sini)
+    const observer = new MutationObserver(() => {
+        const activeBtn = document.querySelector('.filter-btn[data-active="true"]');
+        if (activeBtn) setActiveButton(activeBtn); // re-apply agar non-aktif ikut berubah warna
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    // Reveal on scroll
     const revealElements = document.querySelectorAll('.reveal');
     const revealCallback = (entries) => {
         entries.forEach(entry => {
@@ -43,12 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const revealOptions = {
         threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
+        rootMargin: '0px 0px -50px 0px'
     };
     const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
-    revealElements.forEach(el => {
-        revealObserver.observe(el);
-    });
+    revealElements.forEach(el => revealObserver.observe(el));
 });
 
 function pesanSekarang(nama, varian) {
@@ -63,7 +104,7 @@ function pesanSekarang(nama, varian) {
         cancelButtonText: 'Batal'
     }).then((result) => {
         if (result.isConfirmed) {
-            const waNumber = '6281234567890'; 
+            const waNumber = '6281234567890';
             const message = encodeURIComponent(`Halo Admin Aqua-Bas, saya tertarik untuk memesan ${nama} varian ${varian}. Apakah produk ini masih tersedia?`);
             window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
         }

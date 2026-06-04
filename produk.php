@@ -23,9 +23,9 @@ $placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcm
 <section class="py-16 bg-blue-50 dark:bg-gray-900 transition-colors duration-300">
     <div class="container mx-auto px-4">
         <div class="flex flex-wrap justify-center gap-4 mb-12 reveal">
-            <button class="filter-btn bg-orange-400 text-white px-8 py-2 rounded-full font-semibold transition-colors duration-300 shadow-md" data-filter="all">Semua</button>
-            <button class="filter-btn bg-white dark:bg-gray-700 text-blue-900 dark:text-blue-100 px-8 py-2 rounded-full font-semibold shadow-md transition-colors duration-300 hover:bg-orange-400 hover:text-white" data-filter="Minuman">Minuman</button>
-            <button class="filter-btn bg-white dark:bg-gray-700 text-blue-900 dark:text-blue-100 px-8 py-2 rounded-full font-semibold shadow-md transition-colors duration-300 hover:bg-orange-400 hover:text-white" data-filter="Snack">Snack</button>
+            <button class="filter-btn bg-orange-500 text-white px-8 py-2 rounded-full font-semibold transition-colors duration-300 shadow-md border border-transparent" data-filter="all">Semua</button>
+            <button class="filter-btn bg-white dark:bg-gray-800 text-blue-900 dark:text-gray-200 px-8 py-2 rounded-full font-semibold shadow-md transition-colors duration-300 border border-gray-200 dark:border-gray-700 hover:border-orange-500" data-filter="Minuman">Minuman</button>
+            <button class="filter-btn bg-white dark:bg-gray-800 text-blue-900 dark:text-gray-200 px-8 py-2 rounded-full font-semibold shadow-md transition-colors duration-300 border border-gray-200 dark:border-gray-700 hover:border-orange-500" data-filter="Snack">Snack</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
