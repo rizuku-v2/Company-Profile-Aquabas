@@ -1,4 +1,4 @@
-# OS Metadata (Sistem Operasi)
+# OS Metadata
 .DS_Store
 .DS_Store?
 ._*
@@ -8,14 +8,30 @@ ehthumbs.db
 Thumbs.db
 [Dd]esktop.ini
 
-# Kunci Environment & Konfigurasi Sensitif
+# Environment & Konfigurasi Sensitif
 .env
 .env.local
 .env.*.local
+.env.production
 *.config.json
 /config/secrets/
+/config/database.php
 
-# Packages & Dependensi (Jika ke depan memakai Composer/npm)
+# Database & Backup — jangan pernah commit file ini
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.mdb
+*.accdb
+/database/dumps/
+/database/backups/
+/storage/db-backups/
+/backup/
+
+# Packages & Dependensi
 /vendor/
 /node_modules/
 /bower_components/
@@ -35,6 +51,7 @@ composer.lock
 .project
 .buildpath
 .settings/
+.fleet/
 
 # Log, Cache, & File Sementara
 *.log
@@ -42,8 +59,14 @@ composer.lock
 /cache/
 /tmp/
 /runtime/
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
 
-# File Kompresi & Upload User (Opsional agar gambar testing lokal tidak ikut ke-push)
+# File Kompresi & Upload User
 *.zip
 *.tar.gz
 *.rar
+*.7z
+/public/uploads/
+/storage/uploads/
